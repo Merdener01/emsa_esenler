@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #1C1C1E;
+  --bg-warm:    #FFFBF5;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--bg-warm);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-card;
+  }
+
+  .btn-primary {
+    @apply bg-brand-primary text-white rounded-2xl px-6 py-3 font-semibold
+           hover:bg-brand-dark active:scale-95 transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-gray-500 hover:text-gray-700 text-sm underline underline-offset-2
+           transition-colors duration-150;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-2xl px-4 py-3 text-base
+           bg-white placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary
+           transition-all duration-150;
+  }
+}
+
+/* Subtle background grid pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(to right, rgb(0 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Progress bar fill animation */
+@keyframes fillBar {
+  from { width: 0% }
+}
+.animate-fill-bar {
+  animation: fillBar 0.8s ease-out;
+}
+
+/* Confetti-style badge pop */
+@keyframes badgePop {
+  0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.animate-badge-pop {
+  animation: badgePop 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
